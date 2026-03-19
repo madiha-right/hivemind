@@ -20,8 +20,8 @@ Each agent is a stateless, independent LLM call — matching the MiroFish/OASIS 
 ## Install
 
 ```bash
-# Register the local marketplace
-claude plugins marketplace add hivemind --source directory --path /path/to/hivemind
+# Add the marketplace
+claude plugins marketplace add hivemind --source github --repo madiha-right/hivemind
 
 # Install the plugin
 claude plugins install hivemind@hivemind
@@ -35,24 +35,12 @@ claude plugins install hivemind@hivemind
 
 Then provide seed material (paste text, reference a file, or describe a scenario). The plugin handles persona generation, simulation, and reporting.
 
-## Example: Hormuz Crisis
-
-20 agents (IRGC commander, Iran FM, US NSA, CENTCOM admiral, Saudi/UAE/Turkey/China/India officials, Goldman trader, Lloyd's underwriter, Maersk CEO, OPEC+ secretary, Bridgewater strategist, MSF humanitarian, diaspora commentator), 5 rounds, 47 independent agent actions.
-
-**Key findings:**
-- Independent parallel agents produce MORE friction and realistic dynamics than single-agent role-playing
-- Insurance data (Bloor's 2.3% hull premium) became the common language across opposed camps
-- CENTCOM admiral's first post collapsed the military option
-- France-Iran legal alignment was the most surprising coalition
-- Simulation converged strongly on NO (~20-25% YES) vs Polymarket's 31.5%
-
 ## Files
 
 ```
-hivemind/
-  .claude-plugin/
-    plugin.json          # Plugin manifest
-    marketplace.json     # Local marketplace config
+.claude-plugin/
+  plugin.json          # Plugin manifest
+  marketplace.json     # Marketplace config
   skills/
     hivemind/
       SKILL.md           # Main orchestrator skill
@@ -60,10 +48,10 @@ hivemind/
         persona-guide.md # Persona generation template
         report-guide.md  # HTML report generation guide
   agents/
-    sim-agent.md         # Single-agent-per-round definition
+    hivemind-agent.md    # Single-agent-per-round definition
   hooks/
     hooks.json           # PreToolUse hook config
-    check-sim-agent      # Blocks background sim Agent calls
+    check-hivemind-agent # Blocks background Agent calls
     run-hook.cmd         # Cross-platform hook runner
 ```
 

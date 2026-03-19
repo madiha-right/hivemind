@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# PreToolUse hook for the sim plugin.
+# PreToolUse hook for the hivemind plugin.
 # Blocks background Agent calls that try to process simulation rounds,
 # because background agents cannot spawn subagents — they always fall
 # back to the single-agent shortcut.
@@ -36,7 +36,7 @@ import json, sys
 try:
     data = json.load(sys.stdin)
     prompt = data.get('tool_input', {}).get('prompt', '').lower()
-    keywords = ['round', 'simulation', 'batch', 'sim-agent', 'persona', 'feed', 'dispatch']
+    keywords = ['round', 'simulation', 'batch', 'hivemind-agent', 'persona', 'feed', 'dispatch']
     found = any(kw in prompt for kw in keywords)
     print('true' if found else 'false')
 except:

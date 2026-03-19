@@ -1,5 +1,5 @@
 ---
-name: sim-agent
+name: hivemind-agent
 description: "Simulates one agent for one round of a social simulation. Receives a single agent persona and a social media feed, returns that agent's action with reasoning and opinion update."
 model: inherit
 ---

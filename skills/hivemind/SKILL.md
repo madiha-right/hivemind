@@ -73,9 +73,9 @@ Each round, agents see recent posts and decide what to do. The simulation create
 
    Every active agent gets its own subagent. If there are 20 active agents in a round, you spawn 20 subagents across the 3 batch steps. No shortcuts — never put multiple agents into a single subagent call.
 
-   **How to dispatch a batch:** Read `agents/sim-agent.md` once and hold its content. Then for EACH agent in the batch, make a separate Agent tool call — all in the same message so they run in parallel. For example, if the early batch has 7 agents, you make 7 Agent tool calls in one message. Each call gets:
+   **How to dispatch a batch:** Read `agents/hivemind-agent.md` once and hold its content. Then for EACH agent in the batch, make a separate Agent tool call — all in the same message so they run in parallel. For example, if the early batch has 7 agents, you make 7 Agent tool calls in one message. Each call gets:
    - `model`: the user's chosen model (e.g., `"sonnet"`)
-   - `prompt`: paste the full content of `agents/sim-agent.md` at the top, followed by this specific agent's context:
+   - `prompt`: paste the full content of `agents/hivemind-agent.md` at the top, followed by this specific agent's context:
      1. The round number
      2. This agent's persona, params, last 3 opinion_history entries from the JSON state, and follows list
      3. The feed this agent can see: posts from last 2 rounds by agents they follow, trending posts (high reaction count), relevant graph context, injected events, and (for mid/late batches) the actions from earlier batches this round
