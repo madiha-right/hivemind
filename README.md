@@ -21,7 +21,7 @@ Each agent is a stateless, independent LLM call — matching the MiroFish/OASIS 
 
 ```bash
 # Add the marketplace
-claude plugins marketplace add hivemind --source github --repo madiha-right/hivemind
+claude plugins marketplace add madiha-right/hivemind
 
 # Install the plugin
 claude plugins install hivemind@hivemind
