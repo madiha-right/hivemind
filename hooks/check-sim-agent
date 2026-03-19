@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+#
+# PreToolUse hook for the sim plugin.
+# Blocks background Agent calls that try to process simulation rounds,
+# because background agents cannot spawn subagents — they always fall
+# back to the single-agent shortcut.
+#
+# The hook reads the tool input from stdin (JSON with tool_input field)
+# and checks two conditions:
+#   1. run_in_background is true
+#   2. The prompt contains simulation-related keywords
+#
+# If both match, the hook exits with a non-zero status and prints
+# a blocking message that tells the orchestrator what to do instead.
+
+INPUT=$(cat)
+
+# Check if run_in_background is true
+IS_BACKGROUND=$(echo "$INPUT" | python3 -c "
+import json, sys
+try:
+    data = json.load(sys.stdin)
+    tool_input = data.get('tool_input', {})
+    print('true' if tool_input.get('run_in_background', False) else 'false')
+except:
+    print('false')
+" 2>/dev/null)
+
+if [ "$IS_BACKGROUND" != "true" ]; then
+    exit 0
+fi
+
+# Check if the prompt contains simulation keywords
+HAS_SIM_KEYWORDS=$(echo "$INPUT" | python3 -c "
+import json, sys
+try:
+    data = json.load(sys.stdin)
+    prompt = data.get('tool_input', {}).get('prompt', '').lower()
+    keywords = ['round', 'simulation', 'batch', 'sim-agent', 'persona', 'feed', 'dispatch']
+    found = any(kw in prompt for kw in keywords)
+    print('true' if found else 'false')
+except:
+    print('false')
+" 2>/dev/null)
+
+if [ "$HAS_SIM_KEYWORDS" = "true" ]; then
+    echo "BLOCKED: During simulation, you must dispatch individual agents in the foreground — one subagent per persona, parallel within each batch. Background agents cannot spawn subagents, so they always fall back to the single-agent shortcut. Stay in the foreground and dispatch each agent yourself using the Agent tool."
+    exit 1
+fi
+
+exit 0

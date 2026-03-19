@@ -1,0 +1,8 @@
+{
+  "name": "hivemind",
+  "description": "Social simulation engine — generates agent personas from seed material, runs multi-round simulations with independent parallel subagents, produces scenario analysis reports",
+  "version": "0.3.0",
+  "author": { "name": "Madiha" },
+  "license": "MIT",
+  "keywords": ["simulation", "agents", "prediction", "social", "swarm", "mirofish", "hivemind"]
+}
